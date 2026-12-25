@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import os
 import traceback
+from drive_bridge import sync_workbooks
 import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
@@ -340,6 +341,34 @@ def current_quarter_start() -> pd.Timestamp:
 
 
 # ─────────────────────────────────────────────
+# GOOGLE DRIVE SYNC
+# Download the latest workbooks once per Streamlit session.
+# ─────────────────────────────────────────────
+drive_url = os.getenv("APPS_SCRIPT_URL", "")
+drive_token = os.getenv("APPS_SCRIPT_TOKEN", "")
+try:
+    drive_url = st.secrets.get("APPS_SCRIPT_URL", drive_url)
+    drive_token = st.secrets.get("APPS_SCRIPT_TOKEN", drive_token)
+except Exception:
+    pass
+
+if drive_url and drive_token:
+    if not st.session_state.get("_drive_synced", False):
+        try:
+            with st.spinner("Loading the latest Excel files from Google Drive..."):
+                sync_workbooks(FOLDER)
+            st.cache_data.clear()
+            st.session_state["_drive_synced"] = True
+        except Exception as exc:
+            st.error(f"Could not load Excel files from Google Drive: {exc}")
+            st.stop()
+else:
+    st.warning(
+        "Google Drive connection is not configured yet. Showing the one-time Excel "
+        "snapshot included in this repository."
+    )
+
+# ─────────────────────────────────────────────
 # FOLDER GUARD
 # ─────────────────────────────────────────────
 if not os.path.exists(FOLDER):
@@ -373,8 +402,16 @@ with st.sidebar:
         "🔄 Refresh Price Data",
         use_container_width=True,
         type="primary",
-        help="Use this ONLY after running your engine to pull fresh market data.",
+        help="Download the latest Excel workbooks from Google Drive.",
     ):
+        if drive_url and drive_token:
+            try:
+                with st.spinner("Refreshing Excel files from Google Drive..."):
+                    sync_workbooks(FOLDER)
+                st.session_state["_drive_synced"] = True
+            except Exception as exc:
+                st.error(f"Google Drive refresh failed: {exc}")
+                st.stop()
         st.cache_data.clear()
         st.rerun()
 

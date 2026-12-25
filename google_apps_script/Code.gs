@@ -9,6 +9,14 @@
  *   ACCESS_TOKEN    = a long random secret you create
  */
 
+function initializeSettings() {
+  var props = PropertiesService.getScriptProperties();
+  var token = Utilities.getUuid() + Utilities.getUuid();
+  props.setProperty('DRIVE_FOLDER_ID', '1zALcsw03YlpXwVtFduPL_8QUySZMhC81');
+  props.setProperty('ACCESS_TOKEN', token);
+  Logger.log('Copy this private token into GitHub and Streamlit secrets: ' + token);
+}
+
 function jsonOutput_(payload) {
   return ContentService
     .createTextOutput(JSON.stringify(payload))

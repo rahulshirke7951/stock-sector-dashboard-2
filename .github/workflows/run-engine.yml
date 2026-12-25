@@ -1,7 +1,6 @@
 name: Run Stock Dashboard Engine
 
-# Scheduled updates are paused during the Google Drive migration.
-# This prevents generated Excel workbooks from accumulating in Git history.
+# Keep scheduled runs paused until Google Apps Script access is configured and tested.
 on:
   workflow_dispatch:
 
@@ -10,6 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+      APPS_SCRIPT_TOKEN: ${{ secrets.APPS_SCRIPT_TOKEN }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4

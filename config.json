@@ -194,10 +194,10 @@
     "folder": "dashboards"
   },
   "storage": {
-    "provider": "google_drive",
+    "provider": "google_apps_script",
     "folder_id": "1zALcsw03YlpXwVtFduPL_8QUySZMhC81",
-    "auth_env_var": "GOOGLE_SERVICE_ACCOUNT_JSON",
-    "overwrite_existing_files": true,
-    "keep_only_latest_workbook": true
+    "endpoint_env_var": "APPS_SCRIPT_URL",
+    "token_env_var": "APPS_SCRIPT_TOKEN",
+    "replace_existing_by_filename": true
   }
 }

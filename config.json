@@ -1,0 +1,126 @@
+{
+  "from_date": "2022-01-01",
+  "to_date": null,
+  "analytics": {
+    "monthly_returns": true,
+    "yearly_summary": true,
+    "cagr": true,
+    "rolling_12m": true,
+    "sector_average": true,
+    "sector_growth_since_start": true
+  },
+  "sectors": {
+                "NSE Indices": [
+                "^NSEI",
+                "^NSMIDCP",
+                "^CNX100",
+                "^CNX200",
+                "^NSEMDCP50",
+                "^CRSMID",
+                "NIFTYMIDCAP150.NS",
+                "MULTICAP.NS",
+                "^CRSLDX"
+              ],
+
+    "Bajaj Group": [
+    "BAJAJ-AUTO.NS",
+    "BAJFINANCE.NS",
+    "BAJAJFINSV.NS",
+    "BAJAJHLDNG.NS",
+    "BAJAJHFL.NS",
+    "BAJAJCON.NS",
+    "BAJAJELEC.NS",
+    "BAJEL.NS",
+    "MUKANDLTD.NS",
+    "MAHSCOOTER.NS",
+    "BAJAJHIND.NS",
+    "BAJAJINDEF.NS"
+],
+    "Tata Group": [
+    "TCS.NS",
+    "TATASTEEL.NS",
+    "TMPV.NS",
+    "TMCV.NS",
+    "TATACHEM.NS",
+    "TATACONSUM.NS",
+    "TATAPOWER.NS",
+    "TITAN.NS",
+    "TRENT.NS",
+    "VOLTAS.NS",
+    "INDHOTEL.NS",
+    "TATACOMM.NS",
+    "TATAELXSI.NS",
+    "TATATECH.NS",
+    "TATACAP.NS",
+    "TATAINVEST.NS",
+    "NELCO.NS",
+    "TTML.NS",
+    "TEJASNET.NS"
+],
+
+"Adani Group": [
+    "ADANIENT.NS",
+    "ADANIPORTS.NS",
+    "ADANIPOWER.NS",
+    "ADANIENSOL.NS",
+    "ADANIGREEN.NS",
+    "ATGL.NS",
+    "AMBUJACEM.NS",
+    "ACC.NS",
+    "NDTV.NS",
+    "SANGHIIND.NS"
+],
+
+"Reliance Group": [
+    "RELIANCE.NS",
+    "JIOFIN.NS",
+    "RIIL.NS",
+    "NETWORK18.NS",
+    "HATHWAY.NS",
+    "DEN.NS",
+    "ALOKINDS.NS",
+    "RPOWER.NS",
+    "RELINFRA.NS"
+],
+    
+  "Metals": [
+  "TATASTEEL.NS",
+  "JSWSTEEL.NS",
+  "HINDALCO.NS",
+  "VEDL.NS",
+  "HINDZINC.NS",
+  "NMDC.NS",
+  "SAIL.NS",
+  "NATIONALUM.NS",
+  "JINDALSTEL.NS",
+  "MOIL.NS"
+],
+
+"NJ": [
+  "TRENT.NS",
+  "DMART.NS",
+  "M&M.NS",
+  "LT.NS",
+  "ETERNAL.NS",
+  "DIXON.NS",
+  "ACC.NS",
+  "AGI.NS"
+],
+
+"Gold & Silver": [
+  "GOLDBEES.NS",
+  "SILVERBEES.NS"
+],
+ 
+    "Banking": ["HDFCBANK.NS", "ICICIBANK.NS", "SBIN.NS", "AXISBANK.NS", "KOTAKBANK.NS", "BAJFINANCE.NS", "BAJAJFINSV.NS", "INDUSINDBK.NS", "PFC.NS", "SHRIRAMFIN.NS"],
+    "IT": ["TCS.NS", "INFY.NS", "HCLTECH.NS", "WIPRO.NS", "TECHM.NS", "LTIM.NS", "PERSISTENT.NS", "COFORGE.NS", "MPHASIS.NS", "OFSS.NS"],
+    "Energy": ["RELIANCE.NS", "ONGC.NS", "NTPC.NS", "POWERGRID.NS", "COALINDIA.NS", "ADANIGREEN.NS", "ATGL.NS", "ADANIENSOL.NS", "BPCL.NS", "IOC.NS"],
+    "Automobile": ["MARUTI.NS", "M&M.NS", "FORCEMOT.NS", "BAJAJ-AUTO.NS", "EICHERMOT.NS", "HEROMOTOCO.NS", "TVSMOTOR.NS", "ASHOKLEY.NS", "BOSCHLTD.NS", "MOTHERSON.NS"],
+    "FMCG": ["HINDUNILVR.NS", "ITC.NS", "NESTLEIND.NS", "BRITANNIA.NS", "TATACONSUM.NS", "GODREJCP.NS", "DABUR.NS", "MARICO.NS", "COLPAL.NS", "UNITDSPR.NS"],
+    "Pharma": ["SUNPHARMA.NS", "DRREDDY.NS", "CIPLA.NS", "DIVISLAB.NS", "APOLLOHOSP.NS", "TORNTPHARM.NS", "LUPIN.NS", "AUROPHARMA.NS", "ZYDUSLIFE.NS", "BIOCON.NS"],
+    "Infrastructure": ["LT.NS", "ULTRACEMCO.NS", "GRASIM.NS", "ADANIPORTS.NS", "SIEMENS.NS", "ABB.NS", "JSWINFRA.NS", "DLF.NS", "ACC.NS", "AMBUJACEM.NS"]
+  },
+  "output": {
+    "folder": "dashboards"
+  }
+}

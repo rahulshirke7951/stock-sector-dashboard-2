@@ -1,0 +1,23 @@
+name: Run Stock Dashboard Engine
+
+# Scheduled updates are paused during the Google Drive migration.
+# This prevents generated Excel workbooks from accumulating in Git history.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+      - name: Run Dashboard Engine
+        run: python engine.py

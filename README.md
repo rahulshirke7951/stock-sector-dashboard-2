@@ -17,13 +17,11 @@ Folder ID: `1zALcsw03YlpXwVtFduPL_8QUySZMhC81`
 1. Sign in to the Google account that owns or can edit the Drive folder.
 2. Open https://script.google.com and create a new project.
 3. Copy the contents of `google_apps_script/Code.gs` from this repository into the Apps Script editor and save.
-4. In Apps Script, open **Project Settings** → **Script Properties** → **Add script property**.
-5. Add:
-   - `DRIVE_FOLDER_ID` = `1zALcsw03YlpXwVtFduPL_8QUySZMhC81`
-   - `ACCESS_TOKEN` = a long random secret (keep it private).
+4. In the function selector at the top, choose `initializeSettings` and click **Run** once. Approve Google's permission request. This automatically saves your Drive folder ID and creates a private access token.
+5. Open **Execution log** and copy the token shown there. Keep it private.
 6. Select **Deploy** → **New deployment** → **Web app**.
 7. Set **Execute as** to **Me**. Set access to **Anyone** so GitHub Actions and Streamlit can call the endpoint; the script checks the private access token on every request.
-8. Deploy, authorize the requested Google Drive access, and copy the Web app URL ending in `/exec`.
+8. Deploy and copy the Web app URL ending in `/exec`.
 
 ## Add secrets
 In the GitHub repository, open **Settings** → **Secrets and variables** → **Actions** and add:

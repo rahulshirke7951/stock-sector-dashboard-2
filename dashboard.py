@@ -365,10 +365,11 @@ if drive_url and drive_token:
             st.error(f"Could not load Excel files from Google Drive: {exc}")
             st.stop()
 else:
-    st.warning(
-        "Google Drive connection is not configured yet. Showing the one-time Excel "
-        "snapshot included in this repository."
+    st.error(
+        "Google Drive is not connected. Add APPS_SCRIPT_URL and APPS_SCRIPT_TOKEN "
+        "to Streamlit secrets, then restart the app."
     )
+    st.stop()
 
 # ─────────────────────────────────────────────
 # FOLDER GUARD

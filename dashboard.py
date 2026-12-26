@@ -7,6 +7,7 @@ from drive_bridge import sync_workbooks
 import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 # ─────────────────────────────────────────────
 # CONSTANTS
@@ -359,6 +360,7 @@ if drive_url and drive_token:
                 sync_workbooks(FOLDER)
             st.cache_data.clear()
             st.session_state["_drive_synced"] = True
+            st.session_state["_drive_synced_at"] = datetime.now(ZoneInfo("Asia/Kolkata"))
         except Exception as exc:
             st.error(f"Could not load Excel files from Google Drive: {exc}")
             st.stop()
@@ -409,6 +411,7 @@ with st.sidebar:
                 with st.spinner("Refreshing Excel files from Google Drive..."):
                     sync_workbooks(FOLDER)
                 st.session_state["_drive_synced"] = True
+                st.session_state["_drive_synced_at"] = datetime.now(ZoneInfo("Asia/Kolkata"))
             except Exception as exc:
                 st.error(f"Google Drive refresh failed: {exc}")
                 st.stop()
@@ -505,7 +508,11 @@ avg_years = df_sum["_years"].mean()
 # ─────────────────────────────────────────────
 st.markdown(f'<h1 class="main-header">📈 {selected_file.replace(".xlsx", "")}</h1>', unsafe_allow_html=True)
 
-sync_time = datetime.fromtimestamp(os.path.getmtime(file_path)).strftime("%Y-%m-%d %H:%M")
+sync_time = (
+    st.session_state["_drive_synced_at"].strftime("%d %b %Y, %I:%M %p IST")
+    if st.session_state.get("_drive_synced_at")
+    else "Drive not connected"
+)
 
 c1, c2, c3 = st.columns(3)
 with c1:

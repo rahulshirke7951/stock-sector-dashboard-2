@@ -1,8 +1,11 @@
 name: Run Stock Dashboard Engine
 
-# Keep scheduled runs paused until Google Apps Script access is configured and tested.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "30 5 * * *"   # 11:00 AM IST
+    - cron: "30 8 * * *"   # 2:00 PM IST
+    - cron: "30 13 * * *"  # 7:00 PM IST
 
 jobs:
   build:

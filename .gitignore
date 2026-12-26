@@ -1,0 +1,8 @@
+# Generated dashboard workbooks are stored in Google Drive
+dashboards/*.xlsx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
